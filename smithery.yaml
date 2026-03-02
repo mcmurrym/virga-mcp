@@ -1,0 +1,15 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiKey
+    properties:
+      apiKey:
+        type: string
+        description: Virga API key (sk_virga_prod_xxx or sk_virga_stage_xxx). Get one free at https://virga.dev/agent
+  commandFunction:
+    |-
+    (config) => ({ command: 'npx', args: ['-y', '@virga-mcp/server'], env: { VIRGA_API_KEY: config.apiKey } })
